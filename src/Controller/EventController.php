@@ -53,7 +53,7 @@ class EventController extends AbstractController
             $em->persist($event);
             $em->flush();
 
-            $this->addFlash('success', 'Événement créé avec succès !');
+            $this->addFlash('success', 'Event created successfully!');
             return $this->redirectToRoute('app_admin_event_index');
         }
 
@@ -83,7 +83,7 @@ class EventController extends AbstractController
             $event->setUpdatedAt(new \DateTime());
             $em->flush();
 
-            $this->addFlash('success', 'Événement modifié avec succès !');
+            $this->addFlash('success', 'Event modified successfully!');
             return $this->redirectToRoute('app_admin_event_show', ['id' => $event->getId()]);
         }
 
@@ -100,7 +100,7 @@ class EventController extends AbstractController
         if ($this->isCsrfTokenValid('delete' . $event->getId(), $token)) {
             $em->remove($event);
             $em->flush();
-            $this->addFlash('success', 'Événement supprimé.');
+            $this->addFlash('success', 'Event deleted.');
         }
 
         return $this->redirectToRoute('app_admin_event_index');

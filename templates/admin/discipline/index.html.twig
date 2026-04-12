@@ -1,27 +1,27 @@
 {% extends 'admin/base_admin.html.twig' %}
-{% block title %}Gestion des Disciplines — SmartFight Admin{% endblock %}
-{% block page_title %}<i class="fas fa-running mr-2" style="color:#e50914;"></i>Gestion des Disciplines{% endblock %}
+{% block title %}Disciplines Management — SmartFight Admin{% endblock %}
+{% block page_title %}<i class="fas fa-running mr-2" style="color:#e50914;"></i>Disciplines Management{% endblock %}
 {% block breadcrumb %}<li class="breadcrumb-item active">Disciplines</li>{% endblock %}
 {% block body %}
 <div class="row mb-3">
     <div class="col-12 text-right">
         <a href="{{ path('app_admin_discipline_new') }}" class="btn btn-success">
-            <i class="fas fa-plus mr-1"></i>Ajouter une discipline
+            <i class="fas fa-plus mr-1"></i>Add a discipline
         </a>
     </div>
 </div>
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-table mr-2"></i>Liste des disciplines</h3>
+        <h3 class="card-title"><i class="fas fa-table mr-2"></i>Disciplines List</h3>
         <span class="badge badge-primary ml-2">{{ disciplines|length }}</span>
     </div>
     <div class="card-body p-0">
         {% if disciplines is empty %}
             <div class="text-center py-5 text-muted">
                 <i class="fas fa-dumbbell fa-4x mb-3"></i>
-                <p>Aucune discipline enregistrée.</p>
+                <p>No disciplines registered.</p>
                 <a href="{{ path('app_admin_discipline_new') }}" class="btn btn-success">
-                    <i class="fas fa-plus mr-1"></i>Créer la première discipline
+                    <i class="fas fa-plus mr-1"></i>Create the first discipline
                 </a>
             </div>
         {% else %}
@@ -30,9 +30,9 @@
                     <thead class="thead-dark">
                         <tr>
                             <th>#</th>
-                            <th>Nom</th>
+                            <th>Name</th>
                             <th>Description</th>
-                            <th>Événements</th>
+                            <th>Events</th>
                             <th width="160">Actions</th>
                         </tr>
                     </thead>
@@ -63,15 +63,15 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title">Supprimer la discipline</h5>
+                <h5 class="modal-title">Delete Discipline</h5>
                 <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
             </div>
-            <div class="modal-body">Supprimer <strong>"{{ discipline.name }}"</strong> ?</div>
+            <div class="modal-body">Delete <strong>"{{ discipline.name }}"</strong>?</div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
                 <form method="POST" action="{{ path('app_admin_discipline_delete', {'id': discipline.id}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ discipline.id) }}">
-                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash mr-1"></i>Supprimer</button>
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash mr-1"></i>Delete</button>
                 </form>
             </div>
         </div>

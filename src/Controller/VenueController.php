@@ -32,7 +32,7 @@ class VenueController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($venue);
             $em->flush();
-            $this->addFlash('success', 'Lieu créé avec succès !');
+            $this->addFlash('success', 'Venue created successfully!');
             return $this->redirectToRoute('app_admin_venue_index');
         }
 
@@ -57,7 +57,7 @@ class VenueController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
-            $this->addFlash('success', 'Lieu modifié avec succès !');
+            $this->addFlash('success', 'Venue modified successfully!');
             return $this->redirectToRoute('app_admin_venue_show', ['id' => $venue->getId()]);
         }
 
@@ -74,7 +74,7 @@ class VenueController extends AbstractController
         if ($this->isCsrfTokenValid('delete' . $venue->getId(), $token)) {
             $em->remove($venue);
             $em->flush();
-            $this->addFlash('success', 'Lieu supprimé.');
+            $this->addFlash('success', 'Venue deleted.');
         }
 
         return $this->redirectToRoute('app_admin_venue_index');

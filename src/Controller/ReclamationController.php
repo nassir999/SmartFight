@@ -48,7 +48,7 @@ class ReclamationController extends AbstractController
             $em->persist($reclamation);
             $em->flush();
 
-            $this->addFlash('success', 'Réclamation soumise avec succès ! Nous vous répondrons bientôt.');
+            $this->addFlash('success', 'Reclamation submitted successfully! We will get back to you soon.');
             return $this->redirectToRoute('app_reclamation_index');
         }
 
@@ -86,7 +86,7 @@ class ReclamationController extends AbstractController
             $reclamation->setUpdatedAt(new \DateTime());
             $em->flush();
 
-            $this->addFlash('success', 'Réclamation mise à jour.');
+            $this->addFlash('success', 'Reclamation updated.');
             return $this->redirectToRoute('app_admin_reclamation_index');
         }
 
@@ -103,7 +103,7 @@ class ReclamationController extends AbstractController
         if ($this->isCsrfTokenValid('delete' . $reclamation->getId(), $token)) {
             $em->remove($reclamation);
             $em->flush();
-            $this->addFlash('success', 'Réclamation supprimée.');
+            $this->addFlash('success', 'Reclamation deleted.');
         }
 
         return $this->redirectToRoute('app_admin_reclamation_index');

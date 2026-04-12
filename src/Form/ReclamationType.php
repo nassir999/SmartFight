@@ -17,22 +17,22 @@ class ReclamationType extends AbstractType
     {
         $builder
             ->add('subject', TextType::class, [
-                'label' => 'Sujet',
+                'label' => 'Subject',
                 'constraints' => [
-                    new NotBlank(['message' => 'Le sujet est obligatoire.']),
+                    new NotBlank(['message' => 'Subject is required.']),
                     new Length([
-                        'min' => 5, 'minMessage' => 'Minimum 5 caractères.',
-                        'max' => 200, 'maxMessage' => 'Maximum 200 caractères.',
+                        'min' => 5, 'minMessage' => 'Minimum 5 characters.',
+                        'max' => 200, 'maxMessage' => 'Maximum 200 characters.',
                     ]),
                 ],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Sujet de votre réclamation'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Reclamation Subject'],
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'Description détaillée',
+                'label' => 'Detailed Description',
                 'constraints' => [
-                    new NotBlank(['message' => 'La description est obligatoire.']),
+                    new NotBlank(['message' => 'Description is required.']),
                     new Length([
-                        'min' => 10, 'minMessage' => 'Minimum 10 caractères.',
+                        'min' => 10, 'minMessage' => 'Minimum 10 characters.',
                         'max' => 2000,
                     ]),
                 ],

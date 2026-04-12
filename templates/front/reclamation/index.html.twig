@@ -1,26 +1,26 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes Réclamations — SmartFight{% endblock %}
+{% block title %}My Reclamations — SmartFight{% endblock %}
 
 {% block body %}
 <div class="container py-5">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="section-title mb-0">
-            <i class="fas fa-list-alt me-2"></i>Mes <span>Réclamations</span>
+            <i class="fas fa-list-alt me-2"></i>My <span>Reclamations</span>
         </h1>
         <a href="{{ path('app_reclamation_new') }}" class="btn btn-danger">
-            <i class="fas fa-plus me-1"></i>Nouvelle réclamation
+            <i class="fas fa-plus me-1"></i>New Reclamation
         </a>
     </div>
 
     {% if reclamations is empty %}
         <div class="text-center py-5">
             <i class="fas fa-inbox fa-5x text-secondary mb-4"></i>
-            <h4 class="text-secondary">Aucune réclamation pour le moment</h4>
-            <p class="text-secondary">Vous pouvez soumettre une réclamation si vous avez un problème à signaler.</p>
+            <h4 class="text-secondary">No reclamations yet</h4>
+            <p class="text-secondary">You can submit a reclamation if you have an issue to report.</p>
             <a href="{{ path('app_reclamation_new') }}" class="btn btn-danger mt-3">
-                <i class="fas fa-paper-plane me-1"></i>Soumettre une réclamation
+                <i class="fas fa-paper-plane me-1"></i>Submit a reclamation
             </a>
         </div>
     {% else %}
@@ -29,10 +29,10 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Sujet</th>
-                        <th>Statut</th>
+                        <th>Subject</th>
+                        <th>Status</th>
                         <th>Date</th>
-                        <th>Réponse admin</th>
+                        <th>Admin Response</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -47,13 +47,13 @@
                             </td>
                             <td>
                                 {% if reclamation.status == 'PENDING' %}
-                                    <span class="badge badge-pending px-3 py-2"><i class="fas fa-clock me-1"></i>En attente</span>
+                                    <span class="badge badge-pending px-3 py-2"><i class="fas fa-clock me-1"></i>Pending</span>
                                 {% elseif reclamation.status == 'IN_REVIEW' %}
-                                    <span class="badge badge-in_review px-3 py-2"><i class="fas fa-search me-1"></i>En traitement</span>
+                                    <span class="badge badge-in_review px-3 py-2"><i class="fas fa-search me-1"></i>In Review</span>
                                 {% elseif reclamation.status == 'RESOLVED' %}
-                                    <span class="badge badge-resolved px-3 py-2"><i class="fas fa-check me-1"></i>Résolu</span>
+                                    <span class="badge badge-resolved px-3 py-2"><i class="fas fa-check me-1"></i>Resolved</span>
                                 {% else %}
-                                    <span class="badge badge-rejected px-3 py-2"><i class="fas fa-times me-1"></i>Rejeté</span>
+                                    <span class="badge badge-rejected px-3 py-2"><i class="fas fa-times me-1"></i>Rejected</span>
                                 {% endif %}
                             </td>
                             <td class="text-secondary small">
@@ -67,7 +67,7 @@
                                     </div>
                                 {% else %}
                                     <span class="text-secondary small">
-                                        <i class="fas fa-hourglass-half me-1"></i>En attente de réponse
+                                        <i class="fas fa-hourglass-half me-1"></i>Awaiting response
                                     </span>
                                 {% endif %}
                             </td>
@@ -77,7 +77,7 @@
             </table>
         </div>
         <div class="text-center mt-3 text-secondary small">
-            {{ reclamations|length }} réclamation(s) au total
+            {{ reclamations|length }} total reclamation(s)
         </div>
     {% endif %}
 </div>

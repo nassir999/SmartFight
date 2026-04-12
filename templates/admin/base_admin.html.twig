@@ -63,15 +63,15 @@
             </li>
             <li class="nav-item d-none d-sm-inline-block">
                 <a href="{{ path('app_home') }}" class="nav-link">
-                    <i class="fas fa-home"></i> Accueil
+                    <i class="fas fa-home"></i> Home
                 </a>
             </li>
         </ul>
         <ul class="navbar-nav ml-auto">
             <li class="nav-item">
-                <a href="{{ path('app_home') }}" class="nav-link" title="Voir le site public">
+                <a href="{{ path('app_home') }}" class="nav-link" title="View public site">
                     <i class="fas fa-globe"></i>
-                    <span class="d-none d-md-inline ml-1">Site Public</span>
+                    <span class="d-none d-md-inline ml-1">Public Site</span>
                 </a>
             </li>
             <li class="nav-item">
@@ -96,27 +96,27 @@
                     <i class="fas fa-user-shield fa-2x ml-1" style="color:#e50914;"></i>
                 </div>
                 <div class="info">
-                    <a href="#" class="d-block">Administrateur</a>
+                    <a href="#" class="d-block">Administrator</a>
                 </div>
             </div>
 
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
 
-                    <li class="nav-header">GESTION NASSIR</li>
+                    <li class="nav-header">NASSIR MODULE</li>
 
                     <li class="nav-item">
                         <a href="{{ path('app_admin_event_index') }}"
                            class="nav-link {% if app.request.attributes.get('_route') starts with 'app_admin_event' %}active{% endif %}">
                             <i class="nav-icon fas fa-calendar-alt"></i>
-                            <p>Événements</p>
+                            <p>Events</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="{{ path('app_admin_venue_index') }}"
                            class="nav-link {% if app.request.attributes.get('_route') starts with 'app_admin_venue' %}active{% endif %}">
                             <i class="nav-icon fas fa-map-marker-alt"></i>
-                            <p>Lieux (Venues)</p>
+                            <p>Venues</p>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -130,40 +130,40 @@
                         <a href="{{ path('app_admin_reclamation_index') }}"
                            class="nav-link {% if app.request.attributes.get('_route') starts with 'app_admin_reclamation' %}active{% endif %}">
                             <i class="nav-icon fas fa-exclamation-triangle"></i>
-                            <p>Réclamations</p>
+                            <p>Reclamations</p>
                         </a>
                     </li>
 
-                    <li class="nav-header">AUTRES MODULES</li>
+                    <li class="nav-header">OTHER MODULES</li>
 
                     <li class="nav-item">
                         <a href="#" class="nav-link">
                             <i class="nav-icon fas fa-users"></i>
-                            <p>Combattants <span class="badge badge-secondary right">Autre</span></p>
+                            <p>Fighters <span class="badge badge-secondary right">Other</span></p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link">
                             <i class="nav-icon fas fa-trophy"></i>
-                            <p>Rankings <span class="badge badge-secondary right">Autre</span></p>
+                            <p>Rankings <span class="badge badge-secondary right">Other</span></p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link">
                             <i class="nav-icon fas fa-fist-raised"></i>
-                            <p>Résultats <span class="badge badge-secondary right">Autre</span></p>
+                            <p>Results <span class="badge badge-secondary right">Other</span></p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link">
                             <i class="nav-icon fas fa-user-cog"></i>
-                            <p>Utilisateurs <span class="badge badge-secondary right">Autre</span></p>
+                            <p>Users <span class="badge badge-secondary right">Other</span></p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link">
                             <i class="nav-icon fas fa-dumbbell"></i>
-                            <p>Coachs <span class="badge badge-secondary right">Autre</span></p>
+                            <p>Coaches <span class="badge badge-secondary right">Other</span></p>
                         </a>
                     </li>
 
@@ -171,13 +171,13 @@
                     <li class="nav-item">
                         <a href="{{ path('app_front_event_index') }}" class="nav-link">
                             <i class="nav-icon fas fa-eye"></i>
-                            <p>Vue Publique</p>
+                            <p>Public View</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="{{ path('app_reclamation_index') }}" class="nav-link">
                             <i class="nav-icon fas fa-envelope"></i>
-                            <p>Espace Utilisateur</p>
+                            <p>User Area</p>
                         </a>
                     </li>
                 </ul>

@@ -18,39 +18,39 @@ class VenueType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom du lieu',
+                'label' => 'Venue Name',
                 'constraints' => [
-                    new NotBlank(['message' => 'Le nom est obligatoire.']),
-                    new Length(['min' => 2, 'minMessage' => 'Minimum 2 caractères.']),
+                    new NotBlank(['message' => 'Name is required.']),
+                    new Length(['min' => 2, 'minMessage' => 'Minimum 2 characters.']),
                 ],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Nom de la salle ou du stade'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Arena or stadium name'],
             ])
             ->add('city', TextType::class, [
-                'label' => 'Ville',
+                'label' => 'City',
                 'constraints' => [
-                    new NotBlank(['message' => 'La ville est obligatoire.']),
+                    new NotBlank(['message' => 'City is required.']),
                 ],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Ville'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'City'],
             ])
             ->add('country', TextType::class, [
-                'label' => 'Pays',
+                'label' => 'Country',
                 'constraints' => [
-                    new NotBlank(['message' => 'Le pays est obligatoire.']),
+                    new NotBlank(['message' => 'Country is required.']),
                 ],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Pays'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Country'],
             ])
             ->add('capacity', IntegerType::class, [
-                'label' => 'Capacité maximale',
+                'label' => 'Max Capacity',
                 'required' => false,
                 'constraints' => [
-                    new Positive(['message' => 'La capacité doit être positive.']),
+                    new Positive(['message' => 'Capacity must be positive.']),
                 ],
                 'attr' => ['class' => 'form-control'],
             ])
             ->add('address', TextType::class, [
-                'label' => 'Adresse',
+                'label' => 'Address',
                 'required' => false,
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Adresse complète'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Full address'],
             ]);
     }
 

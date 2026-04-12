@@ -1,15 +1,15 @@
 {% extends 'admin/base_admin.html.twig' %}
-{% block title %}Ajouter un lieu — SmartFight Admin{% endblock %}
-{% block page_title %}<i class="fas fa-plus-circle mr-2" style="color:#e50914;"></i>Ajouter un lieu{% endblock %}
+{% block title %}Add a venue — SmartFight Admin{% endblock %}
+{% block page_title %}<i class="fas fa-plus-circle mr-2" style="color:#e50914;"></i>Add a venue{% endblock %}
 {% block breadcrumb %}
-    <li class="breadcrumb-item"><a href="{{ path('app_admin_venue_index') }}">Lieux</a></li>
-    <li class="breadcrumb-item active">Ajouter</li>
+    <li class="breadcrumb-item"><a href="{{ path('app_admin_venue_index') }}">Venues</a></li>
+    <li class="breadcrumb-item active">Add</li>
 {% endblock %}
 {% block body %}
 <div class="row"><div class="col-lg-8">
     <div class="card">
         <div class="card-header bg-success text-white">
-            <h3 class="card-title"><i class="fas fa-map-marker-alt mr-2"></i>Nouveau lieu</h3>
+            <h3 class="card-title"><i class="fas fa-map-marker-alt mr-2"></i>New venue</h3>
         </div>
         <div class="card-body">
             {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
@@ -25,8 +25,8 @@
                 {% endif %}
             {% endfor %}
             <div class="form-group">
-                <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Créer le lieu</button>
-                <a href="{{ path('app_admin_venue_index') }}" class="btn btn-secondary ml-2"><i class="fas fa-times mr-1"></i>Annuler</a>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Create Venue</button>
+                <a href="{{ path('app_admin_venue_index') }}" class="btn btn-secondary ml-2"><i class="fas fa-times mr-1"></i>Cancel</a>
             </div>
             {{ form_end(form) }}
         </div>

@@ -17,15 +17,15 @@ class DisciplineType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom de la discipline',
+                'label' => 'Discipline Name',
                 'constraints' => [
-                    new NotBlank(['message' => 'Le nom est obligatoire.']),
+                    new NotBlank(['message' => 'Name is required.']),
                     new Length([
-                        'min' => 2, 'minMessage' => 'Minimum 2 caractères.',
-                        'max' => 100, 'maxMessage' => 'Maximum 100 caractères.',
+                        'min' => 2, 'minMessage' => 'Minimum 2 characters.',
+                        'max' => 100, 'maxMessage' => 'Maximum 100 characters.',
                     ]),
                 ],
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Ex: MMA, Boxe, Judo...'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Ex: MMA, Boxing, Judo...'],
             ])
             ->add('description', TextareaType::class, [
                 'label' => 'Description',

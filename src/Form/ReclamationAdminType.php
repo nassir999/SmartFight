@@ -16,23 +16,23 @@ class ReclamationAdminType extends AbstractType
     {
         $builder
             ->add('status', ChoiceType::class, [
-                'label' => 'Statut',
+                'label' => 'Status',
                 'choices' => [
-                    'En attente'    => 'PENDING',
-                    'En traitement' => 'IN_REVIEW',
-                    'Résolu'        => 'RESOLVED',
-                    'Rejeté'        => 'REJECTED',
+                    'Pending'       => 'PENDING',
+                    'In Review'     => 'IN_REVIEW',
+                    'Resolved'      => 'RESOLVED',
+                    'Rejected'      => 'REJECTED',
                 ],
-                'constraints' => [new NotBlank(['message' => 'Le statut est obligatoire.'])],
+                'constraints' => [new NotBlank(['message' => 'Status is required.'])],
                 'attr' => ['class' => 'form-control'],
             ])
             ->add('adminResponse', TextareaType::class, [
-                'label' => "Réponse de l'administrateur",
+                'label' => "Admin Response",
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'rows' => 5,
-                    'placeholder' => 'Votre réponse à la réclamation...',
+                    'placeholder' => 'Your response to the reclamation...',
                 ],
             ]);
     }

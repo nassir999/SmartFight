@@ -1,8 +1,8 @@
 {% extends 'admin/base_admin.html.twig' %}
 
-{% block title %}Gestion des Événements — SmartFight Admin{% endblock %}
-{% block page_title %}<i class="fas fa-calendar-alt mr-2" style="color:#e50914;"></i>Gestion des Événements{% endblock %}
-{% block breadcrumb %}<li class="breadcrumb-item active">Événements</li>{% endblock %}
+{% block title %}Events Management — SmartFight Admin{% endblock %}
+{% block page_title %}<i class="fas fa-calendar-alt mr-2" style="color:#e50914;"></i>Events Management{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Events</li>{% endblock %}
 
 {% block body %}
 
@@ -10,7 +10,7 @@
 <div class="row mb-3">
     <div class="col-md-6">
         <form method="GET" action="{{ path('app_admin_event_index') }}" class="input-group">
-            <input type="text" name="q" class="form-control" placeholder="Rechercher par nom..."
+            <input type="text" name="q" class="form-control" placeholder="Search by name..."
                    value="{{ q ?? '' }}">
             <div class="input-group-append">
                 <button class="btn btn-danger" type="submit">
@@ -26,7 +26,7 @@
     </div>
     <div class="col-md-6 text-right">
         <a href="{{ path('app_admin_event_new') }}" class="btn btn-success">
-            <i class="fas fa-plus mr-1"></i>Ajouter un événement
+            <i class="fas fa-plus mr-1"></i>Add an event
         </a>
     </div>
 </div>
@@ -34,16 +34,16 @@
 <!-- Table Card -->
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <h3 class="card-title"><i class="fas fa-table mr-2"></i>Liste des événements</h3>
-        <span class="badge badge-primary">{{ events|length }} résultat(s)</span>
+        <h3 class="card-title"><i class="fas fa-table mr-2"></i>Events List</h3>
+        <span class="badge badge-primary">{{ events|length }} result(s)</span>
     </div>
     <div class="card-body p-0">
         {% if events is empty %}
             <div class="text-center py-5 text-muted">
                 <i class="fas fa-calendar-times fa-4x mb-3"></i>
-                <p>Aucun événement trouvé{% if q %} pour "{{ q }}"{% endif %}.</p>
+                <p>No event found{% if q %} for "{{ q }}"{% endif %}.</p>
                 <a href="{{ path('app_admin_event_new') }}" class="btn btn-success">
-                    <i class="fas fa-plus mr-1"></i>Créer le premier événement
+                    <i class="fas fa-plus mr-1"></i>Create the first event
                 </a>
             </div>
         {% else %}
@@ -52,13 +52,13 @@
                     <thead class="thead-dark">
                         <tr>
                             <th width="50">#</th>
-                            <th>Nom</th>
-                            <th>Date début</th>
-                            <th>Date fin</th>
-                            <th>Statut</th>
-                            <th>Lieu</th>
+                            <th>Name</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Venue</th>
                             <th>Discipline</th>
-                            <th width="80">Capacité</th>
+                            <th width="80">Capacity</th>
                             <th width="160">Actions</th>
                         </tr>
                     </thead>
@@ -72,17 +72,17 @@
                                         {{ event.name }}
                                     </a>
                                     {% if event.visibility == 'PRIVATE' %}
-                                        <span class="badge badge-secondary ml-1">Privé</span>
+                                        <span class="badge badge-secondary ml-1">Private</span>
                                     {% endif %}
                                 </td>
                                 <td>{{ event.startDate|date('d/m/Y') }}</td>
                                 <td>{{ event.endDate|date('d/m/Y') }}</td>
                                 <td>
                                     <span class="badge badge-{{ event.status|lower }}">
-                                        {% if event.status == 'SCHEDULED' %}Planifié
-                                        {% elseif event.status == 'ONGOING' %}En cours
-                                        {% elseif event.status == 'COMPLETED' %}Terminé
-                                        {% else %}Annulé{% endif %}
+                                        {% if event.status == 'SCHEDULED' %}Scheduled
+                                        {% elseif event.status == 'ONGOING' %}Ongoing
+                                        {% elseif event.status == 'COMPLETED' %}Completed
+                                        {% else %}Cancelled{% endif %}
                                     </span>
                                 </td>
                                 <td>{{ event.venue ? event.venue.name : '—' }}</td>
@@ -91,15 +91,15 @@
                                 <td>
                                     <div class="btn-group btn-group-sm">
                                         <a href="{{ path('app_admin_event_show', {'id': event.id}) }}"
-                                           class="btn btn-info" title="Voir">
+                                           class="btn btn-info" title="View">
                                             <i class="fas fa-eye"></i>
                                         </a>
                                         <a href="{{ path('app_admin_event_edit', {'id': event.id}) }}"
-                                           class="btn btn-warning" title="Modifier">
+                                           class="btn btn-warning" title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
                                         <button type="button" class="btn btn-danger"
-                                                title="Supprimer"
+                                                title="Delete"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal{{ event.id }}">
                                             <i class="fas fa-trash"></i>
@@ -122,26 +122,26 @@
             <div class="modal-content">
                 <div class="modal-header bg-danger text-white">
                     <h5 class="modal-title">
-                        <i class="fas fa-exclamation-triangle mr-2"></i>Confirmer la suppression
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Confirm Deletion
                     </h5>
                     <button type="button" class="close text-white" data-dismiss="modal">
                         <span>&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <p>Êtes-vous sûr de vouloir supprimer l'événement :</p>
+                    <p>Are you sure you want to delete this event:</p>
                     <p class="font-weight-bold text-danger">"{{ event.name }}"</p>
-                    <p class="text-muted small">Cette action est irréversible.</p>
+                    <p class="text-muted small">This action is irreversible.</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
                     <form method="POST"
                           action="{{ path('app_admin_event_delete', {'id': event.id}) }}"
                           style="display:inline;">
                         <input type="hidden" name="_token"
                                value="{{ csrf_token('delete' ~ event.id) }}">
                         <button type="submit" class="btn btn-danger">
-                            <i class="fas fa-trash mr-1"></i>Supprimer
+                            <i class="fas fa-trash mr-1"></i>Delete
                         </button>
                     </form>
                 </div>

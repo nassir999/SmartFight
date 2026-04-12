@@ -32,7 +32,7 @@ class DisciplineController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($discipline);
             $em->flush();
-            $this->addFlash('success', 'Discipline créée avec succès !');
+            $this->addFlash('success', 'Discipline created successfully!');
             return $this->redirectToRoute('app_admin_discipline_index');
         }
 
@@ -57,8 +57,8 @@ class DisciplineController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
-            $this->addFlash('success', 'Discipline modifiée avec succès !');
-            return $this->redirectToRoute('app_admin_discipline_index');
+            $this->addFlash('success', 'Discipline modified successfully!');
+            return $this->redirectToRoute('app_admin_discipline_show', ['id' => $discipline->getId()]);
         }
 
         return $this->render('admin/discipline/edit.html.twig', [
@@ -74,7 +74,7 @@ class DisciplineController extends AbstractController
         if ($this->isCsrfTokenValid('delete' . $discipline->getId(), $token)) {
             $em->remove($discipline);
             $em->flush();
-            $this->addFlash('success', 'Discipline supprimée.');
+            $this->addFlash('success', 'Discipline deleted.');
         }
 
         return $this->redirectToRoute('app_admin_discipline_index');
